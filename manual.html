@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manual de Usuario</title>
+    <link rel="stylesheet" href="manual.css">
+</head>
+
+<body>
+
+    <!-- Contenido principal -->
+    <div id="contenido" class="hidden">
+        <div class="top-buttons">
+            <!-- Botón volver al inicio -->
+            <a href="index.html" class="btn">⬅️Inicio</a>
+
+            <!-- Botón música -->
+            <button id="btnMusica" class="btn">🎵 Música</button>
+        </div>
+
+        <h1>Manual de Usuario</h1>
+
+        <!-- PDF embebido -->
+        <div class="pdf-container">
+            <iframe src="documentos/Manual_de_Usuario.pdf" frameborder="0"></iframe>
+        </div>
+
+        <!-- Botón abrir PDF en otra pestaña -->
+        <div class="download">
+            <a href="documentos/Manual_de_Usuario.pdf" target="_blank" class="btn">⬇ Ver / Descargar Manual</a>
+        </div>
+    </div>
+
+    <script src="manual.js"></script>
+
+    <footer class="pie animado">
+        <div>
+            <p>© 2025 Luna de Busan. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

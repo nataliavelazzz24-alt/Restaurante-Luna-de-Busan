@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menú | Luna de Busan</title>
+    <link rel="stylesheet" href="menu.css">
+    <link rel="icon" href="img/logo-principal.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- PANTALLA DE CARGA -->
+    <div id="pantalla-carga">
+        <div class="fondo-animado"></div>
+        <img src="img/logo-principal.jpg" alt="Cargando logo" class="logo-cargando">
+        <img src="img/coreanita-corriendo.gif" alt="GIF" class="gif-esquina">
+    </div>
+
+    <!-- CARRITO FLOTANTE -->
+    <div id="carrito" class="carrito">
+        <h4>🛒 Carrito</h4>
+        <ul id="lista-carrito"></ul>
+        <p id="total">Total: L. 0.00</p>
+        <button id="vaciar-carrito">Vaciar Carrito</button>
+    </div>
+
+    <!-- BOTONES INICIO Y MÚSICA -->
+    <div id="botones-inferiores">
+        <button id="btnRegresar" title="Volver al inicio">⬅️ Inicio</button>
+        <button id="btnMusica">▶️ Música</button>
+        <audio id="audioFondo" src="musica-fondo.mp3" loop></audio>
+    </div>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="logo-banner"><img src="img/logo-principal.jpg" alt="Logo"></div>
+        <h1 class="titulo-menu">Menú</h1>
+    </header>
+
+    <section class="descripcion-restaurante animado">
+        <h2>✨ Explora nuestro Menú ✨</h2>
+        <p>Elige entre deliciosas comidas, postres o bebidas.</p>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filtros animado">
+        <button class="filtro-btn" onclick="mostrarSeccion('comidas')">🍜 Comidas</button>
+        <button class="filtro-btn" onclick="mostrarSeccion('postres')">🍰 Postres</button>
+        <button class="filtro-btn" onclick="mostrarSeccion('bebidas')">🥂 Bebidas</button>
+    </section>
+
+    <!-- SECCIONES -->
+    <section id="comidas" class="seccion-menu active">
+        <h3>🍱 Nuestras Comidas</h3>
+        <div class="grid-menu" id="grid-comidas"></div>
+    </section>
+
+    <section id="postres" class="seccion-menu">
+        <h3>🍧 Nuestros Postres</h3>
+        <div class="grid-menu" id="grid-postres"></div>
+    </section>
+
+    <section id="bebidas" class="seccion-menu">
+        <h3>🍹 Nuestras Bebidas</h3>
+        <h4>Bebidas Alcohólicas</h4>
+        <div class="grid-menu" id="grid-bebidas-alcohol"></div>
+        <h4>Sin Alcohol</h4>
+        <div class="grid-menu" id="grid-bebidas-sin"></div>
+    </section>
+
+    <!-- BOTONES PEDIDO -->
+    <section class="botones-pedido animado">
+        <button id="btn-pedido">🛒 Realizar Pedido</button>
+        <button id="btn-domicilio">🚗 Solicitar Domicilio</button>
+    </section>
+
+    <!-- MODAL DOMICILIO -->
+    <div id="modal-domicilio" class="modal">
+        <div class="modal-content">
+            <span id="cerrar-domicilio" class="cerrar">&times;</span>
+            <h3>🚗 Solicitar Domicilio</h3>
+            <form id="form-domicilio">
+
+                <label>Dirección:
+                    <input type="text" name="direccion" required>
+                </label><br>
+                <label>Teléfono:
+                    <input type="tel" name="telefono" required>
+                </label><br>
+
+                <h3>Método de Pago</h3>
+                <label>
+                    <input type="radio" name="metodoPago" value="efectivo"> Efectivo
+                </label>
+                <label>
+                    <input type="radio" name="metodoPago" value="tarjeta"> Tarjeta
+                </label>
+                <label>
+                    <input type="radio" name="metodoPago" value="transferencia"> Transferencia
+                </label>
+
+                <!-- OPCIONES EFECTIVO -->
+                <div id="pagoEfectivo" style="display:none; margin-top:10px;">
+                    <label>Cantidad que entrega:</label>
+                    <input type="number" min="0">
+                    <p>Total a pagar: <span id="totalPagar">350</span> Lps</p>
+                    <p>Cambio: <span id="cambio">0</span> Lps</p>
+                </div>
+
+                <!-- OPCIONES TARJETA -->
+                <div id="pagoTarjeta" style="display:none; margin-top:10px;">
+                    <p>Seleccione su tarjeta:</p>
+                    <div style="display:flex; gap:10px;">
+                        <img src="img/tarjeta1.jpg" alt="Visa" class="tarjeta">
+                        <img src="img/tarjeta2.jpg" alt="Ficohsa" class="tarjeta">
+                        <img src="img/tarjeta3.jpg" alt="Banpaís" class="tarjeta">
+                        <img src="img/tarjeta4.jpg" alt="BAC Credomatic" class="tarjeta">
+                    </div>
+                    <p>Tarjeta seleccionada: <span id="tarjetaSeleccionada">Ninguna</span></p>
+                </div>
+
+                <!-- OPCIONES TRANSFERENCIA -->
+                <div id="pagoTransferencia" style="display:none; margin-top:10px;">
+                    <p>Complete el formulario de transferencia:</p>
+                    <label>Banco:</label><input type="text"><br>
+                    <label>Número de cuenta:</label><input type="text"><br>
+                    <label>Nombre del titular:</label><input type="text"><br>
+                    <label>Monto:</label><input type="number"><br>
+                </div>
+
+                <label><input type="checkbox" name="puerta"> Entrega en puerta</label><br>
+                <label><input type="checkbox" name="whatsapp"> Notificaciones por WhatsApp</label><br>
+                <button type="submit">Enviar Solicitud</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <script src="menu.js"></script>
+
+    <footer class="pie animado">
+        <div>
+            <p>© 2025 Luna de Busan. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

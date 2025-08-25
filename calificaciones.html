@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calificaciones</title>
+    <link rel="stylesheet" href="calificaciones.css">
+    <link rel="icon" href="img/logo-principal.jpg">
+</head>
+
+<body>
+
+    <div class="top-buttons">
+        <button id="btnInicio">⬅️ Inicio</button>
+        <button id="btnMusica">🎵 Música</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Lado izquierdo: imagen con animación -->
+        <div class="left">
+            <img src="img/chinita.jpg" alt="Imagen animada" class="animated-image">
+        </div>
+
+        <!-- Lado derecho: sistema de calificación -->
+        <div class="right">
+            <h2>Deja tu calificación</h2>
+
+            <!-- Estrellas -->
+            <div class="stars">
+                <span data-value="1">&#9733;</span>
+                <span data-value="2">&#9733;</span>
+                <span data-value="3">&#9733;</span>
+                <span data-value="4">&#9733;</span>
+                <span data-value="5">&#9733;</span>
+            </div>
+
+            <!-- Comentario -->
+            <textarea id="comentario" placeholder="Escribe tu comentario..."></textarea>
+            <button id="btnEnviar">Enviar</button>
+
+            <h3>Comentarios:</h3>
+            <div id="comentariosGuardados"></div>
+        </div>
+
+    </div>
+
+    <audio id="audio" loop>
+        <source src="musica-fondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="calificaciones.js"></script>
+
+    <footer class="pie animado">
+        <div>
+            <p>© 2025 Luna de Busan. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

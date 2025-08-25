@@ -1,0 +1,481 @@
+:root {
+    --rojo-vivo: #c9184a;
+    --dorado-vivo: #ffd699;
+    --marron-claro: #7b3f00;
+    --fondo-vivo: #1c0e00;
+    --bordo-brillante: #5a0d0d;
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--fondo-vivo), #2a1600);
+    color: var(--blanco);
+}
+
+/* ================== ENCABEZADO ================== */
+.encabezado {
+    text-align: center;
+    background-color: var(--bordo-brillante);
+    padding: 20px 0;
+    border-bottom: 3px solid var(--rojo-vivo);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.logo-banner img {
+    width: 160px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.titulo-menu {
+    font-size: 2.4rem;
+    color: var(--dorado-vivo);
+    margin-top: 10px;
+    text-shadow: 0 0 8px rgba(255, 215, 153, 0.8);
+}
+
+/* ================== DESCRIPCIÓN ================== */
+.descripcion-restaurante {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin: 30px auto;
+    max-width: 800px;
+    box-shadow: 0 0 20px rgba(255, 215, 153, 0.4);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================== FILTROS ================== */
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.filtro-btn {
+    background-color: var(--rojo-vivo);
+    color: var(--dorado-vivo);
+    border: 2px solid var(--dorado-vivo);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.filtro-btn:hover {
+    background-color: var(--dorado-vivo);
+    color: var(--rojo-vivo);
+    transform: scale(1.05);
+}
+
+/* ================== MENÚ ================== */
+.seccion-menu {
+    display: none;
+    padding: 30px;
+}
+
+.seccion-menu.active {
+    display: block;
+    animation: fadeIn 0.8s ease;
+}
+
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.item-menu {
+    background-color: var(--marron-claro);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.item-menu:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.item-menu img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: transform 0.4s ease;
+}
+
+.item-menu:hover img {
+    transform: scale(1.1);
+}
+
+.item-menu h4 {
+    color: var(--dorado-vivo);
+    margin: 8px 0 4px;
+    font-size: 1.2rem;
+    text-shadow: 0 0 4px rgba(255, 215, 153, 0.6);
+}
+
+.item-menu p {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+/* ================== BOTONES PEDIDO ================== */
+.agregar-carrito {
+    position: relative;
+    background: var(--dorado-vivo);
+    color: var(--rojo-vivo);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.agregar-carrito:hover {
+    background-color: var(--rojo-vivo);
+    transform: scale(1.3) rotate(-10deg);
+    box-shadow: 0 0 16px rgba(255, 80, 80, 0.8);
+}
+
+.botones-pedido {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.botones-pedido button {
+    background-color: var(--rojo-vivo);
+    color: var(--dorado-vivo);
+    border: none;
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.botones-pedido button:hover {
+    background-color: var(--dorado-vivo);
+    color: var(--rojo-vivo);
+    transform: scale(1.05);
+}
+
+/* ================== BOTONES FLOTANTES ================== */
+#btnMusica,
+#btnRegresar {
+    position: fixed;
+    bottom: 20px;
+    padding: 10px 16px;
+    background: var(--dorado-vivo);
+    color: var(--rojo-vivo);
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s ease, transform 0.2s ease;
+    z-index: 1000;
+}
+
+#btnRegresar {
+    right: 160px; /* separé un poco más */
+}
+
+#btnMusica {
+    right: 20px;
+}
+
+#btnRegresar:hover,
+#btnMusica:hover {
+    background-color: var(--rojo-vivo);
+    color: var(--dorado-vivo);
+    transform: scale(1.05);
+}
+
+/* ================== CARRITO ================== */
+.carrito {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--marron-claro);
+    color: var(--blanco);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    animation: slide-in 0.8s ease;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.carrito h4 {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dorado-vivo);
+}
+
+.carrito ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.carrito ul li {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+}
+
+#vaciar-carrito {
+    margin-top: 8px;
+    background: var(--rojo-vivo);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+/* ================== TOAST ================== */
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--dorado-vivo);
+    color: var(--rojo-vivo);
+    padding: 14px 22px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    font-size: 1rem;
+    display: none;
+    z-index: 10000;
+}
+
+/* ================== MODAL DOMICILIO ================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--marron-claro);
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 380px;
+    position: relative;
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 85vh;
+    overflow-y: auto;
+    /* scroll si es muy largo */
+}
+
+.modal-content h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--dorado-vivo);
+}
+
+.modal-content label {
+    font-size: 0.9rem;
+    margin-top: 6px;
+    display: block;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--blanco);
+    font-size: 0.95rem;
+}
+
+.modal-content input::placeholder,
+.modal-content select::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* ================== OPCIONES DE PAGO ================== */
+.opciones-pago label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--rojo-vivo);
+    border-radius: 10px;
+    margin: 5px 0;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.opciones-pago label:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.opciones-pago input[type="radio"] {
+    accent-color: var(--dorado-vivo);
+    transform: scale(1.2);
+}
+
+/* ================== TARJETAS ================== */
+#pagoTarjeta img {
+    width: 100px;
+    height: 40px;
+    object-fit: contain;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, border 0.2s;
+}
+
+#pagoTarjeta img:hover {
+    transform: scale(1.1);
+    border: 2px solid var(--dorado-vivo);
+}
+
+/* ================== PANTALLA DE CARGA ================== */
+#pantalla-carga {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--fondo-vivo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 2000;
+}
+
+.fondo-animado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #260101 30%, #0D0C00 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
+}
+
+.logo-cargando {
+    width: 180px;
+    animation: pulse 2s infinite;
+}
+
+.gif-esquina {
+    width: 130px;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1) }
+    50% { transform: scale(1.1) }
+}
+
+/* ================== FOOTER ================== */
+footer.pie {
+    background-color: var(--bordo-brillante);
+    color: var(--dorado-vivo);
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Luna de Busan</title>
+    <link rel="shortcut icon" href="img/logo.jpg" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <div id="loading-screen">
+        <img src="img/logo.jpg" alt="Logo Luna de Busan" class="logo-carga">
+        <img src="img/coreanita-corriendo.gif" alt="Cargando..." class="gif-carga">
+    </div>
+
+    <div id="main-content" class="oculto">
+            <header>
+                <div class="banner">
+                    <img src="img/banner.jpg" alt="Banner del Restaurante">
+                    <div class="logo-animado-container">
+                        <img src="img/logo.jpg" alt="Logo" class="logo-animado">
+                    </div>
+                </div>
+            </header>
+
+            <div id="notification-float">
+                <div class="notification-content">
+                    <h3>¿Quieres recibir notificaciones?</h3>
+                    <p>Puedes activarlas para no perderte nuestras novedades.</p>
+                    <button id="notify-yes">Sí</button>
+                    <button id="notify-no">No</button>
+                    <span id="close-notify">&times;</span>
+                </div>
+            </div>
+
+            <div class="botones-nav">
+                <button onclick="irAPagina('menu.html')">Menú</button>
+                <button onclick="irAPagina('reservacion.html')">Reservación</button>
+                <button onclick="irAPagina('manual.html')">Manual de Usuario</button>
+                <button onclick="irAPagina('calificaciones.html')">Calificación</button>
+                <button onclick="mostrarNoticias()">Noticias</button>
+            </div>
+            
+            <div id="noticiasPanel" class="noticias-panel">
+                <h2>Últimas Noticias</h2>
+                <div class="noticia">
+                    <img src="img/galeria8.jpg" alt="Noticia 1">
+                    <p>Noches de Karaoke Miercoles, Viernes,Sabado y Domingo a partir de la 7:00pm hasta las 12:00am🌟</p>
+                </div>
+                <div class="noticia">
+                    <img src="img/galeria10.jpg" alt="Noticia 2">
+                    <p>Martes dos por uno🌟</p>
+                </div>
+                <div class="noticia">
+                    <img src="img/galeria5.jpg" alt="Noticia 3">
+                    <p>Competencia de Tomar Soju, quien tome mas se llevara lo que desea del menu gratis🌟</p>
+                </div>
+                <button onclick="cerrarNoticias()">Cerrar</button>
+            </div>
+
+            
+<section class="mision-vision">
+    <div class="card-info" onclick="expandCard(this)">
+        <h2>🌙Visión</h2>
+        <p>Ser el restaurante de comida coreana más reconocido en Honduras, ofreciendo una experiencia auténtica y elegante
+            que
+            conecte a las personas con la esencia cultural y gastronómica de Corea del Sur. En Luna de Busan queremos que
+            cada
+            visita sea como un viaje bajo la luna coreana, lleno de sabor, tradición y calidez.
+        </p>
+    </div>
+    <div class="card-info" onclick="expandCard(this)">
+        <h2>🍜Misión</h2>
+        <p>En Luna de Busan nos dedicamos a traer lo mejor de la cocina tradicional coreana a Honduras, combinando recetas
+        auténticas con un ambiente moderno, familiar y acogedor. Nuestra misión es que cada cliente descubra nuevos sabores,
+        viva momentos especiales y se sienta parte de la cultura coreana. Servimos con pasión y excelencia, ofreciendo platos
+        como el kimchi, tteokbokki, bulgogi y más, con ingredientes de calidad y un servicio pensado para dejar huella.</p>
+    </div>
+</section>
+
+<section class="contacto" id="contacto">
+    <h2 class="titulo-seccion">Ubicación, Horarios y Redes Sociales</h2>
+    <div class="fila-contacto">
+
+        <!-- Ubicación con Google Maps -->
+        <div class="caja-contacto">
+            <h3>Ubicación</h3>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2460.9453485284025!2d4.4779382!3d51.916708199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c4335fedc723b9%3A0x1fb6ad0999dc23a8!2sSeoul%20Sista%20-%20Witte%20de%20With!5e0!3m2!1ses-419!2shn!4v1756095299679!5m2!1ses-419!2shn"
+                width="100%" height="200" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <p>Seoul, Corea del Sur</p>
+        </div>
+
+        <!-- Horarios con dos bloques -->
+        <div class="caja-contacto">
+            <h3>Horarios</h3>
+            <p><strong>Lunes a Miércoles:</strong><br>9:00 AM - 10:00 PM</p>
+            <p><strong>Jueves y Viernes:</strong><br>10:30 AM - 9:00 PM</p>
+            <p><strong>Sábado y Domingo:</strong><br>11:00 AM - 12:30 PM</p>
+        </div>
+
+        <!-- Redes Sociales con íconos más grandes -->
+        <div class="caja-contacto">
+            <h3>Síguenos</h3>
+            <div class="redes-sociales">
+                <a href="https://www.tiktok.com/@lunadebusan.oficial?_t=ZM-8xciWMcc0Ns&_r=1"  target="_blank"><img src="img/tiktok.webp" alt="TikTok"></a>
+                <a href="https://www.instagram.com/lunadebusan/"target="_blank"><img src="img/instagram.webp" alt="Instagram"></a>
+                <a href="https://www.facebook.com/profile.php?id=61577429173097" target="_blank"><img src="img/facebook.png" alt="Facebook"></a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="carousel-container">
+    <section class="contacto" id="contacto">
+        <h1 class="titulo-seccion">Nuestra Galeria</h1>
+    <div class="carousel-main">
+        <img id="main-image" src="img/galeria1.jpg" alt="Imagen Principal">
+        <button class="carousel-btn left"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-btn right"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="carousel-thumbnails">
+        <img src="img/galeria1.jpg" class="thumbnail active" alt="">
+        <img src="img/galeria2.jpg" class="thumbnail" alt="">
+        <img src="img/galeria3.jpg" class="thumbnail" alt="">
+        <img src="img/galeria4.jpg" class="thumbnail" alt="">
+        <img src="img/galeria5.jpg" class="thumbnail" alt="">
+        <img src="img/galeria6.jpg" class="thumbnail" alt="">
+        <img src="img/galeria7.jpg" class="thumbnail" alt="">
+        <img src="img/galeria8.jpg" class="thumbnail" alt="">
+        <img src="img/galeria9.jpg" class="thumbnail" alt="">
+        <img src="img/galeria10.jpg" class="thumbnail" alt="">
+        <img src="img/galeria11.jpg" class="thumbnail" alt="">
+        <img src="img/galeria12.jpg" class="thumbnail" alt="">
+        <img src="img/galeria13.jpg" class="thumbnail" alt="">
+        <img src="img/galeria14.jpg" class="thumbnail" alt="">
+        <img src="img/galeria15.jpg" class="thumbnail" alt="">
+        <img src="img/galeria16.jpg" class="thumbnail" alt="">
+        <img src="img/galeria17.jpg" class="thumbnail" alt="">
+        <img src="img/galeria18.jpg" class="thumbnail" alt="">
+    </div>
+</div>
+
+<section class="integrantes animado">
+    <h2 class="titulo-equipo">👩‍🍳Nuestro Equipo</h2>
+    <div class="cards-integrantes">
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="img/persona1.jpg" alt="Integrante 1">
+                    <h3>Daslyn Cruz</h3>
+                    <p>Puesto: Gerente</p>
+                    <p>Edad: 18</p>
+                    <p>Nacimiento: 20/08/2007</p>
+                </div>
+                <div class="card-back">
+                    <h3>Sobre Daslyn</h3>
+                    <p>Dirige y coordina todas las áreas del establecimiento para que funcionen de manera eficiente y armoniosa. Sus
+                    habilidades no se limitan a conocimientos técnicos, sino que incluyen la capacidad de liderar personas y de tomar
+                    decisiones estratégicas para el éxito del negocio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="img/persona2.jpg" alt="Integrante 2">
+                    <h3>Genesis Castellanos</h3>
+                    <p>Puesto: Recepcionista</p>
+                    <p>Edad: 17</p>
+                    <p>Nacimiento: 06/04/2008</p>
+                </div>
+                <div class="card-back">
+                    <h3>Sobre Genesis</h3>
+                    <p>La persona encargada de atender y orientar a visitantes, clientes o usuarios desde el primer momento que llegan a un
+                    lugar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="img/persona3.jpg" alt="Integrante 3">
+                    <h3>Natalia Velásquez</h3>
+                    <p>Puesto: Camarera</p>
+                    <p>Edad: 18</p>
+                    <p>Nacimiento: 24/07/2007</p>
+                </div>
+                <div class="card-back">
+                    <h3>Sobre Natalia</h3>
+                    <p>Es una persona responsable y amable, comprometida con su trabajo como camarera. Destaca por su atención a los clientes,
+                    su rapidez, organización y capacidad para trabajar en equipo, manteniendo siempre el orden y la limpieza.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="img/persona4.jpg" alt="Integrante 4">
+                    <h3>Valery Orellana</h3>
+                    <p>Puesto: Chef</p>
+                    <p>Edad: 16</p>
+                    <p>Nacimiento: 02/12/2009</p>
+                </div>
+                <div class="card-back">
+                    <h3>Sobre Valery</h3>
+                    <p>Un chef es mucho más que alguien que cocina: es un artista culinario, un estratega de sabores y un líder en la cocina.
+                    Su trabajo combina creatividad, técnica y pasión para transformar ingredientes comunes en experiencias memorables.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="img/persona5.jpg" alt="Integrante 5">
+                    <h3>Cesar Avelar</h3>
+                    <p>Puesto: Pinche de Cocina</p>
+                    <p>Edad: 18</p>
+                    <p>Nacimiento: 11/02/2007</p>
+                </div>
+                <div class="card-back">
+                    <h3>Sobre Cesar</h3>
+                    <p>Apoya al chef en la preparación de los ingredientes y mantiene la cocina ordenada. Se esfuerza en cada tarea y siempre
+                    esta dispuesto a aprender.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<button id="btnMusica">▶️ Música</button>
+<audio id="audioFondo" src="C:\Users\natal\OneDrive\Desktop\Restaurante Coreano\musica-fondo.mp3" loop></audio>
+
+
+    <footer id="bottom-banner" style="display: none;">
+        <div class="banner-content">
+            <!-- Frase bonita -->
+            <div class="banner-left">
+                <p class="banner-quote">"Disfruta la auténtica experiencia coreana"</p>
+            </div>
+    
+            <!-- Tarjetas y teléfono -->
+            <div class="banner-right">
+                <!-- Texto aceptamos -->
+                <p class="accept-text">Aceptamos:</p>
+    
+                <!-- Tarjetas -->
+                <div class="cards">
+                    <img src="img/tarjeta1.jpg" alt="Visa">
+                    <img src="img/tarjeta2.jpg" alt="Mastercard">
+                    <img src="img/tarjeta3.jpg" alt="American Express">
+                    <img src="img/tarjeta4.jpg" alt="Paypal">
+                </div>
+    
+                <!-- Efectivo -->
+                <p class="cash-text">(También Efectivo)</p>
+    
+                <!-- Teléfono -->
+                <p class="call-us">Llama gratis: <a href="tel:+50412345678">+504 1234 5678</a></p>
+            </div>
+        </div>
+    
+        <!-- Copyrigth -->
+        <div class="banner-bottom">
+            <p>© 2025 Luna de Busan. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+    
+    
+
+</body>
+
+</html>
